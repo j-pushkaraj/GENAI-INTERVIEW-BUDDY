@@ -77,19 +77,19 @@ flowchart LR
         Ollama["Ollama Server\nhttp://localhost:11434/api/generate\nModel: llama3.2"]
     end
 
-    Setup -->|"GET /practice?role=...&subject=..."| Studio
+    Setup -->|GET /practice?role=...andsubject=...| Studio
     Studio <--> Mem
-    Studio -->|"Prompt + History"| GenQ
-    Studio -->|"Question + User Answer"| EvalA
-    Studio -->|"Topic + MCQ History"| GenMCQ
+    Studio -->|Prompt + History| GenQ
+    Studio -->|Question + User Answer| EvalA
+    Studio -->|Topic + MCQ History| GenMCQ
 
     GenQ --> Ollama
     EvalA --> Ollama
     GenMCQ --> Guard
-    Guard -->|"Up to 6 Retries"| Ollama
-    Ollama -->|"JSON / Text Response"| Guard
-    Guard -->|"Verified MCQ Payload"| Studio
-    Ollama -->|"Structured Score & Feedback"| EvalA
+    Guard -->|Up to 6 Retries| Ollama
+    Ollama -->|JSON / Text Response| Guard
+    Guard -->|Verified MCQ Payload| Studio
+    Ollama -->|Structured Score and Feedback| EvalA
     EvalA --> Studio
     GenQ --> Studio
 
